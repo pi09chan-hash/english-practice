@@ -1,0 +1,1576 @@
+<title>English Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Practice">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#e7e2d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --paper: #e7e2d5;
+    --surface: #fbf9f2;
+    --surface-alt: #f0ecdf;
+    --ink: #211e19;
+    --ink-soft: #58524a;
+    --accent: #24425f;
+    --accent-soft: #d7e0e8;
+    --mark: #b8791f;
+    --mark-soft: #f1ddb8;
+    --line: #d2cbb8;
+    --good: #3f6d4e;
+    --shadow: rgba(33, 30, 25, 0.14);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1a1815;
+      --surface: #242019;
+      --surface-alt: #2a2620;
+      --ink: #ede7d8;
+      --ink-soft: #b8ae9a;
+      --accent: #86aed2;
+      --accent-soft: #2c3d4c;
+      --mark: #e2a94e;
+      --mark-soft: #3c3220;
+      --line: #3a352b;
+      --good: #7fb894;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1a1815;
+    --surface: #242019;
+    --surface-alt: #2a2620;
+    --ink: #ede7d8;
+    --ink-soft: #b8ae9a;
+    --accent: #86aed2;
+    --accent-soft: #2c3d4c;
+    --mark: #e2a94e;
+    --mark-soft: #3c3220;
+    --line: #3a352b;
+    --good: #7fb894;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+  :root[data-theme="light"] {
+    --paper: #e7e2d5;
+    --surface: #fbf9f2;
+    --surface-alt: #f0ecdf;
+    --ink: #211e19;
+    --ink-soft: #58524a;
+    --accent: #24425f;
+    --accent-soft: #d7e0e8;
+    --mark: #b8791f;
+    --mark-soft: #f1ddb8;
+    --line: #d2cbb8;
+    --good: #3f6d4e;
+    --shadow: rgba(33, 30, 25, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .sans { font-family: -apple-system, "Segoe UI", "Hiragino Sans", Roboto, sans-serif; }
+  .mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  header.top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+
+  .eyebrow-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+  }
+
+  .week-switch {
+    display: flex;
+    gap: 2px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .week-switch button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .week-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+
+  .sub {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    max-width: 60ch;
+  }
+
+  .progress-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .stat b {
+    font-family: ui-monospace, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.tabs button {
+    flex: none;
+    appearance: none;
+    border: none;
+    background: transparent;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    padding: 9px 14px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transform: translateY(1px);
+    white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button[aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  nav.tabs button:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  section.panel { display: none; }
+  section.panel[data-active="true"] { display: block; }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .panel-head h2 {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin: 0;
+  }
+  .panel-note {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  /* Phrases */
+  .phrase-list { display: flex; flex-direction: column; gap: 8px; }
+  .phrase {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .phrase.done { opacity: 0.55; }
+  .phrase input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    flex: none;
+  }
+  .phrase-text { flex: 1; min-width: 0; }
+  .phrase-en {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .phrase.done .phrase-en { text-decoration: line-through; text-decoration-color: var(--ink-soft); }
+  .phrase-ja {
+    font-family: -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  /* Vocab flip cards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .vocab-card {
+    perspective: 800px;
+    height: 100px;
+    cursor: pointer;
+  }
+  .vocab-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .vocab-card.flipped .vocab-inner { transform: rotateY(180deg); }
+  .vocab-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .vocab-face.front {
+    background: var(--surface);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1rem;
+  }
+  .vocab-face.back {
+    background: var(--accent-soft);
+    transform: rotateY(180deg);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .vocab-card.reviewed .vocab-face.front { border-color: var(--good); }
+  .reviewed-dot {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--good);
+    opacity: 0;
+  }
+  .vocab-card.reviewed .reviewed-dot { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vocab-inner { transition: none; }
+  }
+
+  /* Grammar */
+  .grammar-list { display: flex; flex-direction: column; gap: 14px; }
+  .grammar-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .grammar-card h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .grammar-ex {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.92rem;
+    background: var(--surface-alt);
+    border-left: 2px solid var(--mark);
+    padding: 6px 10px;
+    margin-top: 6px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Speaking */
+  .speak-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px;
+    box-shadow: 0 1px 2px var(--shadow);
+    text-align: center;
+  }
+  .speak-prompt {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 46ch;
+    margin: 0 auto 6px;
+    text-wrap: balance;
+  }
+  .speak-prompt-ja {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .timer {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 3rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .timer.warn { color: var(--mark); }
+  .speak-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button.action {
+    appearance: none;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    padding: 9px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button.action.secondary {
+    background: transparent;
+    color: var(--accent);
+  }
+  button.action:hover { filter: brightness(1.08); }
+
+  /* Quiz */
+  .quiz-list { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .quiz-q {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .quiz-num {
+    font-family: ui-monospace, Menlo, monospace;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    flex: none;
+  }
+  .quiz-text { flex: 1; }
+  .quiz-answer {
+    margin-top: 8px;
+    margin-left: 24px;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    color: var(--good);
+    display: none;
+  }
+  .quiz-item.shown .quiz-answer { display: block; }
+  .quiz-toggle {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-alt);
+    color: var(--ink-soft);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-left: 24px;
+    margin-top: 8px;
+  }
+  .quiz-item.shown .quiz-toggle { display: none; }
+  .quiz-tag {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.72rem;
+    color: var(--mark);
+    border: 1px solid var(--mark-soft);
+    background: var(--mark-soft);
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  /* Review */
+  .review-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  footer.note {
+    margin-top: 32px;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow-row">
+      <span class="eyebrow">Business &amp; Daily Mix · Intermediate</span>
+      <div class="week-switch" id="week-switch" role="tablist" aria-label="週の切り替え"></div>
+    </div>
+    <h1>English Practice</h1>
+    <p class="sub sans">教科書表現ではなく、実際の会話で使うフレーズ・語彙・文法をまとめた1週間分の練習セット。</p>
+    <div class="progress-row">
+      <span class="stat">Phrases <b id="stat-phrase">0/20</b></span>
+      <span class="stat">Vocab <b id="stat-vocab">0/15</b></span>
+      <span class="stat">Grammar <b>5</b></span>
+      <span class="stat">Drill <b>1</b></span>
+      <span class="stat">Quiz <b>5</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="セクション切り替え">
+    <button role="tab" aria-selected="true" data-target="phrases">Phrases</button>
+    <button role="tab" aria-selected="false" data-target="vocab">Vocab</button>
+    <button role="tab" aria-selected="false" data-target="grammar">Grammar</button>
+    <button role="tab" aria-selected="false" data-target="speaking">Speaking</button>
+    <button role="tab" aria-selected="false" data-target="quiz">Quiz</button>
+    <button role="tab" aria-selected="false" data-target="review">Review</button>
+  </nav>
+
+  <section class="panel" data-name="phrases" data-active="true">
+    <div class="panel-head">
+      <h2>必須フレーズ 20</h2>
+      <span class="panel-note">practiced にチェックしていくと消化状況が上に反映されます</span>
+    </div>
+    <div class="phrase-list" id="phrase-list"></div>
+  </section>
+
+  <section class="panel" data-name="vocab">
+    <div class="panel-head">
+      <h2>テーマ別語彙 15</h2>
+      <span class="panel-note">カードをクリックすると裏返って意味が出ます</span>
+    </div>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </section>
+
+  <section class="panel" data-name="grammar">
+    <div class="panel-head">
+      <h2>文法ルール 5</h2>
+      <span class="panel-note">例文で使い方を確認</span>
+    </div>
+    <div class="grammar-list" id="grammar-list"></div>
+  </section>
+
+  <section class="panel" data-name="speaking">
+    <div class="panel-head">
+      <h2>3分間 口頭エクササイズ</h2>
+      <span class="panel-note">声に出して、止まらずに話し続ける</span>
+    </div>
+    <div class="speak-card">
+      <p class="speak-prompt" id="speak-prompt"></p>
+      <p class="speak-prompt-ja" id="speak-prompt-ja"></p>
+      <div class="timer mono" id="timer">3:00</div>
+      <div class="speak-controls">
+        <button class="action" id="timer-start">Start</button>
+        <button class="action secondary" id="timer-reset">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-name="quiz">
+    <div class="panel-head">
+      <h2>最終クイズ</h2>
+      <span class="panel-note">答えを考えてから reveal</span>
+    </div>
+    <div class="quiz-list" id="quiz-list"></div>
+  </section>
+
+  <section class="panel" data-name="review">
+    <div class="panel-head">
+      <h2>復習ミックス</h2>
+      <span class="panel-note">全Weekのフレーズ・語彙からランダム出題</span>
+    </div>
+    <div class="review-controls">
+      <button class="action" id="review-shuffle">シャッフルする</button>
+      <span class="panel-note" id="review-count-note"></span>
+    </div>
+    <div class="quiz-list" id="review-list"></div>
+  </section>
+
+  <footer class="note" id="footer-note"></footer>
+</div>
+
+<script>
+(function () {
+  // Home-screen icon (iPadOS reads apple-touch-icon at "Add to Home Screen" time)
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function makeAppleIcon() {
+    var size = 180;
+    var canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#24425f";
+    roundRectPath(ctx, 0, 0, size, size, 34);
+    ctx.fill();
+    ctx.fillStyle = "#e2a94e";
+    ctx.beginPath();
+    ctx.arc(size * 0.79, size * 0.79, size * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f1ede0";
+    ctx.font = "700 " + Math.round(size * 0.4) + "px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("En", size * 0.44, size * 0.5);
+    return canvas.toDataURL("image/png");
+  }
+  try {
+    var iconHref = makeAppleIcon();
+    ["apple-touch-icon", "icon"].forEach(function (rel) {
+      var link = document.createElement("link");
+      link.rel = rel;
+      link.href = iconHref;
+      document.head.appendChild(link);
+    });
+  } catch (e) {}
+
+  var weeks = {
+    1: {
+      date: "2026-07-06",
+      phrases: [
+        ["Let me get back to you on that.", "後で返事するね"],
+        ["That works for me.", "それで大丈夫です"],
+        ["I'll take care of it.", "私がやっておくよ"],
+        ["No worries.", "気にしないで"],
+        ["My bad.", "あ、ごめん"],
+        ["Let's circle back to this later.", "これは後で戻ろう"],
+        ["I'm not sure, let me check.", "わからない、確認するね"],
+        ["That makes sense.", "なるほど、納得"],
+        ["I'll shoot you an email.", "メール送るね"],
+        ["Can we push this to tomorrow?", "明日に延ばせる？"],
+        ["I appreciate it.", "助かるよ／感謝します"],
+        ["Long story short...", "手短に言うと"],
+        ["I'm swamped today.", "今日めちゃ忙しい"],
+        ["Let's touch base next week.", "来週また連絡取り合おう"],
+        ["Sounds good to me.", "いいね、それで"],
+        ["I'll keep you posted.", "進捗共有するね"],
+        ["It is what it is.", "まあそういうものだよね"],
+        ["Let me double-check that.", "もう一度確認するね"],
+        ["I owe you one.", "借りができたね"],
+        ["Not a big deal.", "大したことないよ"]
+      ],
+      vocab: [
+        ["deadline", "締切"],
+        ["follow up", "フォローする"],
+        ["reschedule", "予定変更"],
+        ["heads-up", "事前の知らせ"],
+        ["workaround", "回避策"],
+        ["burnout", "燃え尽き"],
+        ["errand", "用事・雑用"],
+        ["commute", "通勤"],
+        ["leftover", "残り物"],
+        ["small talk", "雑談"],
+        ["awkward", "気まずい"],
+        ["procrastinate", "先延ばしする"],
+        ["overwhelmed", "手一杯"],
+        ["catch up", "近況を話す"],
+        ["take a rain check", "またの機会にする"]
+      ],
+      grammar: [
+        { title: "“used to” vs “would”（過去の習慣）", examples: ["I used to live in Osaka.  → 住んでいた事実", "We would go there every summer.  → 繰り返した行動（状態には使わない）"] },
+        { title: "仮定法過去（現実じゃない仮定）", examples: ["If I were you, I'd take the offer."] },
+        { title: "現在完了（経験・継続）", examples: ["I've been thinking about it all day."] },
+        { title: "“I wish” + 過去形（今の願望）", examples: ["I wish I had more time."] },
+        { title: "付加疑問文（確認・同意を求める）", examples: ["That's crazy, right?"] }
+      ],
+      speak: {
+        en: "\"Tell me about your typical weekday morning, from waking up to leaving the house.\"",
+        ja: "起きてから家を出るまでの朝のルーティンを話してください"
+      },
+      quiz: [
+        ["「気にしないで」を英語で？", "No worries."],
+        ["“burnout” の意味は？", "燃え尽き（働きすぎによる消耗）"],
+        ["If I ___ you, I'd take the offer.（were / was どちら？）", "were（仮定法過去は be動詞を were に統一）"],
+        ["「後で戻ろう」を意味するフレーズは？", "Let's circle back to this later."],
+        ["“It is what it is.” はどんなニュアンス？", "「まあそういうものだ」と、良くも悪くも受け入れる落ち着いた諦め"]
+      ]
+    },
+    2: {
+      date: "2026-07-13",
+      phrases: [
+        ["I'll loop you in.", "話に入れておくね／共有するね"],
+        ["Let's play it by ear.", "その場の流れで決めよう"],
+        ["I'm on it.", "今やってるよ／すぐやる"],
+        ["That's on me.", "それは私のミスです／私が持ちます"],
+        ["Give me a sec.", "ちょっと待って"],
+        ["I'll cross that bridge when I get to it.", "その時が来たら考えるよ"],
+        ["Let's not overthink it.", "深く考えすぎないようにしよう"],
+        ["I'm running a bit behind.", "少し遅れています"],
+        ["Can you bear with me for a moment?", "少し待ってもらえますか"],
+        ["I'll flag it for later.", "後で対応するようにメモしておくね"],
+        ["That rings a bell.", "それ聞き覚えあるな"],
+        ["Let's table this for now.", "これは一旦保留にしよう"],
+        ["I'm all ears.", "ちゃんと聞いてるよ、話して"],
+        ["No hard feelings.", "悪気はないよ／気を悪くしないでね"],
+        ["Let's play devil's advocate for a sec.", "あえて反対の立場で考えてみよう"],
+        ["I'll take your word for it.", "それを信じるよ"],
+        ["Let's not beat around the bush.", "遠回しに言わず、はっきり言おう"],
+        ["I'm easy either way.", "どっちでもいいよ"],
+        ["Let me sleep on it.", "一晩考えさせて"],
+        ["We're on the same page.", "認識は合ってるね"]
+      ],
+      vocab: [
+        ["commitment", "約束・関わり"],
+        ["flexible", "融通が利く"],
+        ["backlog", "未処理の仕事の山"],
+        ["onboarding", "新人研修・受け入れ"],
+        ["bandwidth", "対応できる余裕・時間"],
+        ["gut feeling", "直感"],
+        ["trade-off", "何かを諦めて得る選択"],
+        ["spontaneous", "思いつきの・自然な"],
+        ["errand run", "用事を済ませに行くこと"],
+        ["downtime", "手が空いている時間"],
+        ["rundown", "概要・要約"],
+        ["nitpick", "細かい部分を指摘する"],
+        ["underestimate", "過小評価する"],
+        ["reassure", "安心させる"],
+        ["wing it", "準備なしでその場でやる"]
+      ],
+      grammar: [
+        { title: "“might as well”（どうせなら〜した方がいい）", examples: ["We're already here, we might as well try it."] },
+        { title: "“used to” の否定・疑問（過去の習慣）", examples: ["I didn't use to like coffee.", "Did you use to live here?"] },
+        { title: "未来進行形（その時進行中の予定）", examples: ["I'll be working late tonight."] },
+        { title: "“as long as”（〜する限り・〜であれば）", examples: ["As long as you're happy, that's all that matters."] },
+        { title: "強調の do / does / did（動詞を強調する）", examples: ["I did tell you about it."] }
+      ],
+      speak: {
+        en: "\"Describe a small decision you made today and why you made it that way.\"",
+        ja: "今日した小さな決断と、その理由について話してください"
+      },
+      quiz: [
+        ["「ちょっと待って」を意味するカジュアルな表現は？", "Give me a sec."],
+        ["“bandwidth” のビジネス的な意味は？", "対応できる余裕・時間（スケジュール的な余力）"],
+        ["We're already here, we ___ as well try it.（空欄に入る語は？）", "might"],
+        ["「認識は合ってるね」を意味するフレーズは？", "We're on the same page."],
+        ["“wing it” の意味は？", "準備なしでその場でやる、ぶっつけ本番でやる"]
+      ]
+    },
+    3: {
+      date: "2026-07-20",
+      phrases: [
+        ["I'll pencil it in.", "仮で予定に入れておくね"],
+        ["Let's wing the details later.", "細かいことは後で考えよう"],
+        ["That's a fair point.", "それは一理あるね"],
+        ["I'm drawing a blank.", "思い出せない／頭が真っ白"],
+        ["Let's not go down that road.", "その話はやめておこう"],
+        ["I'll shoot for Friday.", "金曜を目指すね"],
+        ["That's beside the point.", "それは本題とは関係ないよ"],
+        ["I'm cutting it close.", "ギリギリだよ"],
+        ["Let's get the ball rolling.", "そろそろ始めよう"],
+        ["I'll play catch-up this weekend.", "週末に遅れを取り戻すよ"],
+        ["That's a stretch.", "それはちょっと無理があるね"],
+        ["I'm second-guessing myself.", "自分の判断に自信が持てない"],
+        ["Let's leave it at that.", "この辺にしておこう"],
+        ["I'll bite the bullet.", "覚悟を決めてやるよ"],
+        ["That's music to my ears.", "それは嬉しい知らせだね"],
+        ["I'm just thinking out loud.", "思ったことをそのまま言ってるだけ"],
+        ["Let's not jump to conclusions.", "早合点しないようにしよう"],
+        ["I'll hold you to that.", "その約束、覚えておくからね"],
+        ["That's the last straw.", "もう我慢の限界"],
+        ["I'm getting the hang of it.", "だんだんコツがつかめてきた"]
+      ],
+      vocab: [
+        ["turnaround", "対応にかかる時間・立て直し"],
+        ["groundwork", "下準備・土台作り"],
+        ["leeway", "余裕・裁量"],
+        ["nuance", "微妙なニュアンス"],
+        ["streamline", "効率化する"],
+        ["counterpart", "相手方・対応する立場の人"],
+        ["hindsight", "後から振り返ってわかること"],
+        ["discrepancy", "食い違い・不一致"],
+        ["rapport", "信頼関係"],
+        ["redundant", "余分な・重複している"],
+        ["anecdote", "体験談・小話"],
+        ["leverage", "活用する・てこにする"],
+        ["skim", "ざっと目を通す"],
+        ["tentative", "仮の・未確定の"],
+        ["candid", "率直な"]
+      ],
+      grammar: [
+        { title: "“end up -ing”（結局〜することになる）", examples: ["We ended up staying home all weekend."] },
+        { title: "比較級 “the 比較級, the 比較級”（〜すればするほど…）", examples: ["The sooner you tell me, the better."] },
+        { title: "関係代名詞の省略（目的格）", examples: ["The person I talked to was very helpful."] },
+        { title: "“supposed to”（〜することになっている）", examples: ["I'm supposed to meet him at noon."] },
+        { title: "分詞構文（理由・付帯状況）", examples: ["Having finished the report, she left early."] }
+      ],
+      speak: {
+        en: "\"Talk about a time you changed your mind about something. What made you change it?\"",
+        ja: "考えを変えた経験について話してください。何がきっかけでしたか"
+      },
+      quiz: [
+        ["「ギリギリだよ」を英語で？", "I'm cutting it close."],
+        ["“rapport” の意味は？", "信頼関係"],
+        ["The sooner you tell me, the ___.（空欄は？）", "better"],
+        ["「そろそろ始めよう」を意味するフレーズは？", "Let's get the ball rolling."],
+        ["“leeway” の意味は？", "余裕・裁量"]
+      ]
+    },
+    4: {
+      date: "2026-07-27",
+      phrases: [
+        ["I'll wing it.", "ぶっつけ本番でいくよ"],
+        ["Let's call it a day.", "今日はここまでにしよう"],
+        ["That's a wrap.", "これで完了"],
+        ["I'm torn between the two.", "どっちにするか迷ってる"],
+        ["Let's not sweat the small stuff.", "細かいことは気にしないでおこう"],
+        ["I'll take a rain check.", "それはまた今度にするね"],
+        ["That's par for the course.", "それはよくあることだよ"],
+        ["I'm drawing the line here.", "ここまでにしておくよ"],
+        ["Let's iron out the details.", "細かい点をすり合わせよう"],
+        ["I'll follow your lead.", "あなたに合わせるよ"],
+        ["That's neither here nor there.", "それは今はどうでもいい話だよ"],
+        ["I'm out of the loop on this.", "これについては何も聞いてない"],
+        ["Let's keep it simple.", "シンプルにいこう"],
+        ["I'll take it from here.", "ここから先は私がやるよ"],
+        ["That's a bit of a stretch goal.", "それはちょっと高めの目標だね"],
+        ["I'm just going through the motions.", "なんとなくやってるだけ"],
+        ["Let's see how it pans out.", "どうなるか様子を見よう"],
+        ["I'll level with you.", "正直に言うね"],
+        ["That caught me off guard.", "それには不意を突かれた"],
+        ["I'm cautiously optimistic.", "慎重ながら前向きに考えてる"]
+      ],
+      vocab: [
+        ["consensus", "合意・総意"],
+        ["bottleneck", "滞る原因・ボトルネック"],
+        ["proactive", "先回りして行動する"],
+        ["mundane", "ありふれた・退屈な"],
+        ["incentive", "動機付け・インセンティブ"],
+        ["skeptical", "懐疑的な"],
+        ["versatile", "多才な・応用が利く"],
+        ["overlap", "重複する"],
+        ["glitch", "小さな不具合"],
+        ["momentum", "勢い"],
+        ["offhand", "即答の・その場での"],
+        ["thorough", "徹底的な"],
+        ["improvise", "即興でやる"],
+        ["plausible", "もっともらしい"],
+        ["discretion", "裁量・判断"]
+      ],
+      grammar: [
+        { title: "“by the time”（〜する頃には）", examples: ["By the time you arrive, I'll be done."] },
+        { title: "使役動詞 “have / get + 人 + to do”", examples: ["I'll have him call you back."] },
+        { title: "“not until” の倒置強調", examples: ["Not until later did I realize my mistake."] },
+        { title: "“whatever / whenever / however” の譲歩", examples: ["Whatever happens, we'll figure it out."] },
+        { title: "完了形の受動態", examples: ["The report has been finished."] }
+      ],
+      speak: {
+        en: "\"Explain a rule or habit at your work that outsiders might find surprising.\"",
+        ja: "あなたの職場にある、外から見ると意外に思われそうなルールや習慣について説明してください"
+      },
+      quiz: [
+        ["「今日はここまでにしよう」を英語で？", "Let's call it a day."],
+        ["“bottleneck” の意味は？", "滞る原因・ボトルネック"],
+        ["Not until later ___ I realize my mistake.（適切な語は？）", "did"],
+        ["「あなたに合わせるよ」を意味するフレーズは？", "I'll follow your lead."],
+        ["“proactive” の意味は？", "先回りして行動する、主体的な"]
+      ]
+    },
+    5: {
+      date: "2026-08-03",
+      phrases: [
+        ["Let's stick to the plan.", "予定通りでいこう"],
+        ["I'll shoot straight with you.", "率直に話すね"],
+        ["That's on the back burner for now.", "それは後回しにしてある"],
+        ["I'm cutting corners a bit here.", "ちょっと手を抜いてる／簡略化してる"],
+        ["Let's not reinvent the wheel.", "ゼロから作り直さなくていいよ"],
+        ["I'll hash it out with the team.", "チームで話し合って詰めるね"],
+        ["That's easier said than done.", "口で言うほど簡単じゃないよ"],
+        ["I'm just going with the flow.", "流れに任せてるだけ"],
+        ["Let's nail down the schedule.", "スケジュールをきっちり決めよう"],
+        ["I'll bear that in mind.", "それは覚えておくね"],
+        ["That's a long shot.", "可能性は低いけど狙ってみる"],
+        ["I'm feeling a bit under the weather.", "ちょっと体調が優れない"],
+        ["Let's keep our options open.", "選択肢は残しておこう"],
+        ["I'll make it work somehow.", "なんとかするよ"],
+        ["That's not my call to make.", "それは私が決めることじゃない"],
+        ["I'm reading between the lines here.", "言葉の裏を読んでるんだけど"],
+        ["Let's not put all our eggs in one basket.", "一つに集中しすぎないようにしよう"],
+        ["I'll check in with you later.", "後でまた様子を見に連絡するね"],
+        ["I'll give it my best shot.", "全力でやってみるよ"],
+        ["That caught on quickly.", "それはすぐに広まった／定着した"]
+      ],
+      vocab: [
+        ["workflow", "作業の流れ"],
+        ["accountability", "責任の所在"],
+        ["escalate", "上に報告する"],
+        ["feasible", "実現可能な"],
+        ["redundancy", "（仕組みの）余剰・重複"],
+        ["wrap up", "仕上げる・締めくくる"],
+        ["touchpoint", "接点"],
+        ["mediocre", "平凡な・パッとしない"],
+        ["hustle", "忙しく動き回る"],
+        ["juggle", "掛け持ちする"],
+        ["constructive", "建設的な"],
+        ["ambiguous", "曖昧な"],
+        ["prioritize", "優先順位をつける"],
+        ["resilient", "立ち直りが早い"],
+        ["logistics", "実務手配・物流"]
+      ],
+      grammar: [
+        { title: "“in case”（〜の場合に備えて）", examples: ["Take an umbrella in case it rains."] },
+        { title: "“the fact that”（〜という事実）", examples: ["The fact that he apologized surprised me."] },
+        { title: "“would rather”（むしろ〜したい）", examples: ["I'd rather stay home tonight."] },
+        { title: "“so ... that”（とても〜なので…）", examples: ["It was so late that we decided to stay over."] },
+        { title: "“unless”（〜しない限り）", examples: ["I won't go unless you come with me."] }
+      ],
+      speak: {
+        en: "\"Describe how you usually handle a busy or stressful day.\"",
+        ja: "忙しい日やストレスの多い日を、普段どうやって乗り切っているか話してください"
+      },
+      quiz: [
+        ["「それは後回しにしてある」を英語で？", "That's on the back burner for now."],
+        ["“accountability” の意味は？", "責任の所在"],
+        ["Take an umbrella ___ it rains.（適切な語は？）", "in case"],
+        ["「なんとかするよ」を意味するフレーズは？", "I'll make it work somehow."],
+        ["“resilient” の意味は？", "立ち直りが早い、打たれ強い"]
+      ]
+    },
+    6: {
+      date: "2026-08-10",
+      phrases: [
+        ["Let's cut to the chase.", "単刀直入に話そう"],
+        ["I'll take that under advisement.", "それは検討しておくね"],
+        ["That's a bit of a gray area.", "それはちょっと曖昧なところだね"],
+        ["I'm at a loss for words.", "何と言っていいかわからない"],
+        ["Let's not lose sight of the goal.", "目的を見失わないようにしよう"],
+        ["I'll run it by the team first.", "先にチームに確認するね"],
+        ["That's easier in theory.", "理屈の上では簡単だけどね"],
+        ["I'm just riffing here.", "思いつきで話してるだけ"],
+        ["Let's put a pin in that.", "それは一旦置いておこう"],
+        ["I'll take the initiative on this.", "これは私が率先してやるよ"],
+        ["That's a slippery slope.", "それは危険な方向に進みかねないよ"],
+        ["I'm not fully sold on it.", "まだ完全には納得してない"],
+        ["Let's give it some breathing room.", "少し余裕を持たせよう"],
+        ["I'll own up to that mistake.", "そのミスは認めるよ"],
+        ["That's within the realm of possibility.", "それは十分あり得る話だよ"],
+        ["I'm just spitballing here.", "思いつきで案を出してるだけ"],
+        ["Let's not overcomplicate things.", "必要以上に複雑にしないでおこう"],
+        ["I'll defer to your judgment.", "あなたの判断に従うよ"],
+        ["That's a moot point now.", "それはもう議論する意味がないよ"],
+        ["I'm cautiously moving forward.", "慎重に進めているところ"]
+      ],
+      vocab: [
+        ["deliverable", "成果物"],
+        ["discretionary", "裁量による"],
+        ["viable", "実行可能な"],
+        ["friction", "摩擦・抵抗"],
+        ["alignment", "足並みが揃うこと"],
+        ["iteration", "繰り返し・改良版"],
+        ["groundless", "根拠のない"],
+        ["inevitable", "避けられない"],
+        ["discern", "見極める"],
+        ["tangible", "具体的な・目に見える"],
+        ["subtle", "微妙な・繊細な"],
+        ["persistent", "しつこい・粘り強い"],
+        ["dilemma", "板挟み・ジレンマ"],
+        ["onset", "始まり"],
+        ["threshold", "境界・しきい値"]
+      ],
+      grammar: [
+        { title: "“no matter how / what”（どんなに〜でも）", examples: ["No matter how hard it is, we'll finish it."] },
+        { title: "仮定法未来 “should”（万一〜なら）", examples: ["Should you need anything, just let me know."] },
+        { title: "“as though / as if”（まるで〜のように）", examples: ["She talks as if she already knew."] },
+        { title: "強調構文 “It is ... that”", examples: ["It was John who suggested this."] },
+        { title: "“even though” vs “even if”（たとえ〜でも）", examples: ["Even though it's late, let's finish this.", "Even if it rains, we'll go."] }
+      ],
+      speak: {
+        en: "\"Talk about a compromise you made recently, and how you felt about it.\"",
+        ja: "最近した妥協について、そのときどう感じたか話してください"
+      },
+      quiz: [
+        ["「単刀直入に話そう」を英語で？", "Let's cut to the chase."],
+        ["“friction” の意味は？", "摩擦・抵抗"],
+        ["Should you need anything, just ___ me know.（空欄は？）", "let"],
+        ["「あなたの判断に従うよ」を意味するフレーズは？", "I'll defer to your judgment."],
+        ["“tangible” の意味は？", "具体的な・目に見える"]
+      ]
+    },
+    7: {
+      date: "2026-08-17",
+      phrases: [
+        ["Let's not put the cart before the horse.", "順序を間違えないようにしよう"],
+        ["I'll take a step back on this.", "これは一旦距離を置いて考えるね"],
+        ["That's a double-edged sword.", "それは諸刃の剣だね"],
+        ["I'm reading the room here.", "場の空気を読んでるところ"],
+        ["Let's not rock the boat.", "波風を立てないようにしよう"],
+        ["I'll keep this between us.", "これは内緒にしておくね"],
+        ["That's above my pay grade.", "それは私の権限を超えてるよ"],
+        ["I'm just playing catch-up here.", "ただ遅れを取り戻してるだけ"],
+        ["Let's not put too fine a point on it.", "あまり細かく突き詰めないでおこう"],
+        ["I'll take the heat for this.", "これの責任は私が負うよ"],
+        ["That's a tall order.", "それはかなり難しい注文だね"],
+        ["I'm on thin ice with this one.", "これに関しては危ういところにいる"],
+        ["Let's not beat a dead horse.", "もう終わった話を蒸し返さないでおこう"],
+        ["I'll go to bat for you.", "君のために動くよ"],
+        ["That's the elephant in the room.", "それは皆が触れたがらない大きな問題だね"],
+        ["I'm just connecting the dots here.", "点と点をつなげて考えてるところ"],
+        ["Let's not jump the gun.", "先走らないようにしよう"],
+        ["I'll stick my neck out for this.", "これのためにリスクを取るよ"],
+        ["That's a blessing in disguise.", "それは一見不運だけど実はよかったこと"],
+        ["I'm reading way too much into this.", "これを深読みしすぎてるかも"]
+      ],
+      vocab: [
+        ["precedent", "前例"],
+        ["contingency", "不測の事態への備え"],
+        ["stipulate", "明記する・条件をつける"],
+        ["cohesive", "まとまりのある"],
+        ["dispute", "異議・論争"],
+        ["arbitrary", "恣意的な・気まぐれな"],
+        ["credible", "信頼できる"],
+        ["compliance", "規則遵守"],
+        ["liability", "責任・負債"],
+        ["mitigate", "緩和する"],
+        ["autonomy", "自律性・裁量権"],
+        ["obsolete", "時代遅れの"],
+        ["anomaly", "異常・例外"],
+        ["consolidate", "統合する・まとめる"],
+        ["transparent", "透明性のある・隠し事のない"]
+      ],
+      grammar: [
+        { title: "“provided that / providing”（〜という条件で）", examples: ["You can go, provided that you finish your work."] },
+        { title: "“far from”（全然〜ではない）", examples: ["He's far from perfect."] },
+        { title: "倒置（否定語が文頭）", examples: ["Never have I seen such a mess."] },
+        { title: "“the more ..., the more ...”の応用", examples: ["The more experience you gain, the more confident you become."] },
+        { title: "“had better”（〜した方がいい・強い忠告）", examples: ["You'd better double-check that."] }
+      ],
+      speak: {
+        en: "\"Describe a moment when you had to read between the lines in a conversation.\"",
+        ja: "会話の中で「言葉の裏」を読み取らなければならなかった場面について話してください"
+      },
+      quiz: [
+        ["「波風を立てないようにしよう」を英語で？", "Let's not rock the boat."],
+        ["“liability” の意味は？", "責任・負債"],
+        ["He's ___ from perfect.（空欄は？）", "far"],
+        ["「これは内緒にしておくね」を意味するフレーズは？", "I'll keep this between us."],
+        ["“mitigate” の意味は？", "緩和する"]
+      ]
+    },
+    8: {
+      date: "2026-08-24",
+      phrases: [
+        ["Let's keep the ball in our court.", "主導権はこちらで持っておこう"],
+        ["I'll take it with a grain of salt.", "話半分に聞いておくね"],
+        ["That's a done deal.", "それはもう決まったことだよ"],
+        ["I'm just thinking on my feet here.", "その場で考えながら対応してるところ"],
+        ["Let's manage expectations here.", "期待値をすり合わせておこう"],
+        ["I'll take your feedback on board.", "そのフィードバックは受け止めるね"],
+        ["That's a fine line to walk.", "それは際どいバランスだね"],
+        ["I'm just playing it by the book.", "きっちりルール通りにやってるだけ"],
+        ["Let's not drag this out.", "これを長引かせないようにしよう"],
+        ["I'll take that as a compliment.", "それは褒め言葉として受け取るね"],
+        ["That's water under the bridge now.", "それはもう過ぎたことだよ"],
+        ["I'm just calling it like I see it.", "見たままを率直に言ってるだけ"],
+        ["Let's regroup and figure it out.", "仕切り直して考えよう"],
+        ["I'll hold the fort while you're away.", "あなたがいない間、ここは任せて"],
+        ["That's a bit of an overreach.", "それはちょっとやりすぎ・行き過ぎだね"],
+        ["I'm just gauging the reaction here.", "反応を見てるところ"],
+        ["Let's not split hairs over this.", "些細な違いにこだわらないでおこう"],
+        ["I'll take one for the team.", "みんなのために私が引き受けるよ"],
+        ["That's a rough estimate for now.", "今のところざっくりの見積もりだよ"],
+        ["I'm just keeping my fingers crossed.", "うまくいくよう祈ってるだけ"]
+      ],
+      vocab: [
+        ["benchmark", "基準"],
+        ["milestone", "節目"],
+        ["synergy", "相乗効果"],
+        ["scrutiny", "綿密な検証・監視"],
+        ["inclination", "気持ちの傾き"],
+        ["deficiency", "不足"],
+        ["robust", "堅牢な・頑丈な"],
+        ["intricate", "複雑で入り組んだ"],
+        ["outsource", "外部委託する"],
+        ["optimize", "最適化する"],
+        ["stakeholder", "利害関係者"],
+        ["framework", "枠組み"],
+        ["empirical", "経験に基づく・実証的な"],
+        ["surplus", "余剰"],
+        ["diplomatic", "角が立たない言い方をする"]
+      ],
+      grammar: [
+        { title: "倒置の仮定法 “Were it not for”（〜がなければ）", examples: ["Were it not for your help, I would have failed."] },
+        { title: "“such ... that”（あまりに〜なので）", examples: ["It was such a good idea that everyone agreed."] },
+        { title: "関係副詞 “whereby”（それによって〜する）", examples: ["We set up a system whereby everyone gets notified."] },
+        { title: "付帯状況の “with + 名詞 + 分詞”", examples: ["She sat there with her arms crossed."] },
+        { title: "“otherwise”（そうでなければ）", examples: ["Hurry up, otherwise we'll miss the train."] }
+      ],
+      speak: {
+        en: "\"Talk about a project or task where you had to rely on someone else's work.\"",
+        ja: "他の人の仕事に頼らざるを得なかったプロジェクトやタスクについて話してください"
+      },
+      quiz: [
+        ["「それはもう決まったことだよ」を英語で？", "That's a done deal."],
+        ["“scrutiny” の意味は？", "綿密な検証・監視"],
+        ["Were it not for your help, I ___ have failed.（空欄は？）", "would"],
+        ["「みんなのために私が引き受けるよ」を意味するフレーズは？", "I'll take one for the team."],
+        ["“robust” の意味は？", "堅牢な・頑丈な"]
+      ]
+    },
+    9: {
+      date: "2026-08-31",
+      phrases: [
+        ["Let's play this by the numbers.", "数字に基づいて進めよう"],
+        ["I'll mull it over tonight.", "今夜じっくり考えてみるよ"],
+        ["That's a tough nut to crack.", "それは手強い問題だね"],
+        ["I'm just ticking boxes here.", "形式的にこなしてるだけ"],
+        ["Let's not muddy the waters.", "話をややこしくしないでおこう"],
+        ["I'll take the lead on this one.", "これは私が主導するよ"],
+        ["That's within reason.", "それは無理のない範囲だね"],
+        ["I'm just venting a little.", "ちょっと愚痴ってるだけ"],
+        ["Let's not sugarcoat it.", "オブラートに包まずに言おう"],
+        ["I'll take that risk.", "そのリスクは取るよ"],
+        ["That's a matter of perspective.", "それは見方次第だね"],
+        ["I'm just brainstorming out loud.", "声に出して案を考えてるだけ"],
+        ["Let's not drop the ball on this.", "これで失敗しないようにしよう"],
+        ["I'll square things away by Friday.", "金曜までにきっちり片付けるよ"],
+        ["That's a solid plan.", "それはしっかりした計画だね"],
+        ["I'm just weighing my options.", "選択肢を比較検討してるところ"],
+        ["Let's not put words in my mouth.", "私が言ってもいないことを言わせないでね"],
+        ["I'll factor that in.", "それも考慮に入れておくね"],
+        ["That's a work in progress.", "それはまだ途中の段階だよ"],
+        ["I'm just holding my ground.", "自分の立場を譲らずにいるだけ"]
+      ],
+      vocab: [
+        ["rationale", "根拠・理由付け"],
+        ["underlying", "根底にある"],
+        ["exempt", "免除された"],
+        ["supplement", "補う・補足する"],
+        ["adverse", "不利な・逆効果の"],
+        ["holistic", "全体的な"],
+        ["pragmatic", "実用的な・現実的な"],
+        ["clarify", "明確にする"],
+        ["entail", "伴う・必要とする"],
+        ["discretionary", "裁量による"],
+        ["inherent", "本質的に備わっている"],
+        ["facilitate", "促進する・円滑にする"],
+        ["comprehensive", "包括的な"],
+        ["vague", "漠然とした"],
+        ["precaution", "予防策"]
+      ],
+      grammar: [
+        { title: "“as far as ... is concerned”（〜に関する限り）", examples: ["As far as I'm concerned, this is the best option."] },
+        { title: "“not only ... but also”（〜だけでなく…も）", examples: ["Not only did she finish early, but also helped others."] },
+        { title: "“suppose / supposing”（もし〜だとしたら）", examples: ["Supposing we lost the client, what would we do?"] },
+        { title: "“in that”（〜という点で）", examples: ["It's useful in that it saves time."] },
+        { title: "“in order not to”（〜しないように）", examples: ["Speak clearly in order not to be misunderstood."] }
+      ],
+      speak: {
+        en: "\"Talk about a decision you're currently weighing, and what factors matter most.\"",
+        ja: "今検討している決断について、何を重視しているか話してください"
+      },
+      quiz: [
+        ["「話をややこしくしないでおこう」を英語で？", "Let's not muddy the waters."],
+        ["“pragmatic” の意味は？", "実用的な・現実的な"],
+        ["Supposing we lost the client, what ___ we do?（空欄は？）", "would"],
+        ["「金曜までにきっちり片付けるよ」を意味するフレーズは？", "I'll square things away by Friday."],
+        ["“inherent” の意味は？", "本質的に備わっている"]
+      ]
+    },
+    10: {
+      date: "2026-09-07",
+      phrases: [
+        ["Let's close the loop on this.", "この件はきちんと締めくくろう"],
+        ["I'll take it one step at a time.", "一歩ずつ進めるよ"],
+        ["That's a calculated risk.", "それは計算されたリスクだね"],
+        ["I'm just holding steady for now.", "今は現状維持してるところ"],
+        ["Let's play to our strengths.", "得意なところを活かそう"],
+        ["I'll take the scenic route on this.", "ここは遠回りでもじっくりやるよ"],
+        ["That's just semantics.", "それは言葉の言い回しの違いだけだよ"],
+        ["I'm just holding my breath on this one.", "これに関してはハラハラしながら見守ってる"],
+        ["Let's not put this off any longer.", "これ以上先延ばしにしないでおこう"],
+        ["I'll take that as a given.", "それは前提として受け止めるね"],
+        ["That's the crux of the issue.", "それが問題の核心だね"],
+        ["I'm just testing the waters here.", "様子を見てるところ"],
+        ["Let's not overpromise here.", "できないことを約束しないでおこう"],
+        ["I'll get the wheels turning on this.", "これを動かし始めるよ"],
+        ["That's a step in the right direction.", "それはいい方向への一歩だね"],
+        ["I'm just filling in the gaps.", "足りない部分を埋めてるだけ"],
+        ["Let's not lose the thread here.", "話の筋を見失わないようにしよう"],
+        ["I'll take that on faith.", "それは信じてやってみるよ"],
+        ["That's a wash.", "それはプラマイゼロだね"],
+        ["I'm just holding the line on this.", "この方針は譲らずにいるところ"]
+      ],
+      vocab: [
+        ["rigor", "厳密さ"],
+        ["cohort", "同期・グループ"],
+        ["anecdotal", "逸話に基づく"],
+        ["calibrate", "調整する・較正する"],
+        ["overhaul", "大幅な見直し"],
+        ["proficiency", "習熟度"],
+        ["cumulative", "積み重なった"],
+        ["discrete", "個別の、はっきり分かれた"],
+        ["tangential", "本筋から外れた"],
+        ["credence", "信憑性"],
+        ["entrenched", "深く根付いた"],
+        ["nominal", "名目上の"],
+        ["incremental", "少しずつの"],
+        ["headway", "前進・進捗"],
+        ["conducive", "〜に役立つ"]
+      ],
+      grammar: [
+        { title: "“given that”（〜を踏まえると）", examples: ["Given that we're short on time, let's prioritize."] },
+        { title: "仮定法 “were to”（起こりにくい未来）", examples: ["If she were to ask, I'd say yes."] },
+        { title: "“much as”（〜ではあるが）", examples: ["Much as I'd like to help, I can't today."] },
+        { title: "同格の “that”", examples: ["The idea that we could fail never crossed his mind."] },
+        { title: "“insofar as”（〜という範囲では）", examples: ["Insofar as I know, the plan hasn't changed."] }
+      ],
+      speak: {
+        en: "\"Talk about something you've gotten better at over the past few months, and how.\"",
+        ja: "ここ数ヶ月で上達したことと、その方法について話してください"
+      },
+      quiz: [
+        ["「それが問題の核心だね」を英語で？", "That's the crux of the issue."],
+        ["“overhaul” の意味は？", "大幅な見直し"],
+        ["If she ___ to ask, I'd say yes.（空欄は？）", "were"],
+        ["「様子を見てるところ」を意味するフレーズは？", "I'm just testing the waters here."],
+        ["“entrenched” の意味は？", "深く根付いた"]
+      ]
+    },
+    11: {
+      date: "2026-09-14",
+      phrases: [
+        ["I'll take the plunge on this.", "思い切ってやってみるよ"],
+        ["Let's not lose the forest for the trees.", "細部にこだわりすぎて全体を見失わないようにしよう"],
+        ["That's up in the air still.", "それはまだ未定だよ"],
+        ["I'm just spinning my wheels here.", "空回りしてるだけ"],
+        ["Let's not overanalyze this.", "分析しすぎないようにしよう"],
+        ["I'll take the fall for this if needed.", "必要なら私が責任を取るよ"],
+        ["That's an uphill battle.", "それは苦戦しそうな戦いだね"],
+        ["I'm just holding out hope.", "望みを捨てずにいるだけ"],
+        ["Let's not point fingers here.", "誰のせいか、みたいな話はやめよう"],
+        ["I'll cover for you today.", "今日は代わりをやっておくよ"],
+        ["That's out of left field.", "それは予想外だね"],
+        ["I'm just weathering the storm.", "今はただ嵐が過ぎるのを耐えてるところ"],
+        ["Let's not throw in the towel yet.", "まだ諦めないでおこう"],
+        ["I'll keep an eye on it.", "それは注意して見ておくね"],
+        ["That's a close call.", "それは際どい判断だったね"],
+        ["I'm just going with my gut here.", "直感に従ってるだけ"],
+        ["Let's not lose heart.", "気を落とさないでいこう"],
+        ["I'll be the bigger person here.", "ここは大人になっておくよ"],
+        ["That's beyond my control.", "それは私にはどうしようもないことだよ"],
+        ["I'm just riding this out.", "今はただやり過ごしてるところ"]
+      ],
+      vocab: [
+        ["deficit", "不足・欠損"],
+        ["cumbersome", "扱いにくい・面倒な"],
+        ["inadvertent", "うっかりの・意図しない"],
+        ["stagnant", "停滞した"],
+        ["dwindle", "徐々に減る"],
+        ["bolster", "強化する・支える"],
+        ["meticulous", "細部にこだわる、几帳面な"],
+        ["deploy", "配置する・展開する"],
+        ["impartial", "公平な"],
+        ["curb", "抑える"],
+        ["foster", "育む・促す"],
+        ["protracted", "長引く"],
+        ["circumvent", "回避する"],
+        ["concise", "簡潔な"],
+        ["expedite", "早める・迅速化する"]
+      ],
+      grammar: [
+        { title: "“as good as”（ほぼ〜も同然）", examples: ["It's as good as done."] },
+        { title: "“if only”（〜さえすれば）", examples: ["If only I had known earlier."] },
+        { title: "“on the verge of”（〜寸前で）", examples: ["We're on the verge of a breakthrough."] },
+        { title: "譲歩の “granted that”（〜だとしても）", examples: ["Granted that it's difficult, it's still worth trying."] },
+        { title: "“be to” 不定詞（予定・運命）", examples: ["The meeting is to be held next Monday."] }
+      ],
+      speak: {
+        en: "\"Talk about a time you had to be patient while waiting for a result.\"",
+        ja: "結果を待つ間、我慢強くならなければいけなかった経験について話してください"
+      },
+      quiz: [
+        ["「それは苦戦しそうな戦いだね」を英語で？", "That's an uphill battle."],
+        ["“meticulous” の意味は？", "細部にこだわる、几帳面な"],
+        ["It's ___ good as done.（空欄は？）", "as"],
+        ["「今はただ嵐が過ぎるのを耐えてるところ」を意味するフレーズは？", "I'm just weathering the storm."],
+        ["“expedite” の意味は？", "早める・迅速化する"]
+      ]
+    },
+    12: {
+      date: "2026-09-21",
+      phrases: [
+        ["Let's take this at face value.", "これは額面通りに受け取ろう"],
+        ["I'll bank on it working out.", "うまくいくことに賭けるよ"],
+        ["That's the tip of the iceberg.", "それはほんの氷山の一角だよ"],
+        ["I'm just biding my time here.", "今は機を待ってるところ"],
+        ["Let's not lose focus here.", "集中力を切らさないようにしよう"],
+        ["I'll take a gamble on this.", "これは賭けてみるよ"],
+        ["That's neither fair nor accurate.", "それは公平でも正確でもないね"],
+        ["I'm just holding my nerve.", "動揺せずにいるだけ"],
+        ["Let's not sell ourselves short.", "自分たちを過小評価しないでおこう"],
+        ["I'll take the credit where it's due.", "功績はきちんと認めるよ"],
+        ["That's a drop in the bucket.", "それは焼け石に水だね"],
+        ["I'm just keeping tabs on this.", "これは注視してるところ"],
+        ["Let's not burn any bridges here.", "関係を壊さないようにしよう"],
+        ["I'll take the middle ground.", "中間の立場を取るよ"],
+        ["That's wishful thinking.", "それは希望的観測だね"],
+        ["I'm just reading the tea leaves here.", "兆候から推測してるだけ"],
+        ["Let's not lose our nerve now.", "今怖気づかないようにしよう"],
+        ["I'll own this decision fully.", "この決断は完全に自分のものとして引き受けるよ"],
+        ["That's a fair assessment.", "それは妥当な評価だね"],
+        ["I'm just playing the long game here.", "長い目で見て動いてるだけ"]
+      ],
+      vocab: [
+        ["tenuous", "根拠が薄い、もろい"],
+        ["corroborate", "裏付ける"],
+        ["converge", "収束する"],
+        ["diverge", "分岐する"],
+        ["shortfall", "不足分"],
+        ["prudent", "慎重で賢明な"],
+        ["unwarranted", "根拠のない"],
+        ["underpin", "下支えする"],
+        ["multifaceted", "多面的な"],
+        ["alleviate", "和らげる"],
+        ["curtail", "削減する"],
+        ["cultivate", "育てる"],
+        ["expedient", "好都合な・その場しのぎの"],
+        ["reconcile", "折り合いをつける"],
+        ["succinct", "簡潔な"]
+      ],
+      grammar: [
+        { title: "“for fear of / for fear that”（〜するといけないので）", examples: ["He didn't call, for fear of waking her up."] },
+        { title: "“as it stands”（現状では）", examples: ["As it stands, we can't confirm the date."] },
+        { title: "“much less”（まして〜ない）", examples: ["I can't even walk, much less run."] },
+        { title: "倒置（“Only when / Only after”）", examples: ["Only after he explained did I understand."] },
+        { title: "“be bound to”（必ず〜するはずだ）", examples: ["It's bound to rain later."] }
+      ],
+      speak: {
+        en: "\"Talk about a habit or routine you'd like to build over the next few months.\"",
+        ja: "この先数ヶ月で身につけたい習慣やルーティンについて話してください"
+      },
+      quiz: [
+        ["「それは焼け石に水だね」を英語で？", "That's a drop in the bucket."],
+        ["“prudent” の意味は？", "慎重で賢明な"],
+        ["I can't even walk, ___ less run.（空欄は？）", "much"],
+        ["「関係を壊さないようにしよう」を意味するフレーズは？", "Let's not burn any bridges here."],
+        ["“succinct” の意味は？", "簡潔な"]
+      ]
+    }
+  };
+
+  var weekNumbers = Object.keys(weeks).map(Number).sort(function (a, b) { return a - b; });
+  var currentWeek = weekNumbers[weekNumbers.length - 1];
+
+  function store(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function recall(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  // Week switcher
+  var weekSwitch = document.getElementById("week-switch");
+  weekNumbers.forEach(function (w) {
+    var btn = document.createElement("button");
+    btn.textContent = "Week " + w;
+    btn.setAttribute("aria-pressed", w === currentWeek ? "true" : "false");
+    btn.addEventListener("click", function () {
+      currentWeek = w;
+      weekSwitch.querySelectorAll("button").forEach(function (b, idx) {
+        b.setAttribute("aria-pressed", weekNumbers[idx] === w ? "true" : "false");
+      });
+      renderWeek();
+    });
+    weekSwitch.appendChild(btn);
+  });
+
+  // Section tabs
+  var tabButtons = document.querySelectorAll("nav.tabs button");
+  var panels = document.querySelectorAll("section.panel");
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabButtons.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      btn.setAttribute("aria-selected", "true");
+      var target = btn.getAttribute("data-target");
+      panels.forEach(function (p) {
+        p.setAttribute("data-active", p.getAttribute("data-name") === target ? "true" : "false");
+      });
+    });
+  });
+
+  var phraseList = document.getElementById("phrase-list");
+  var vocabGrid = document.getElementById("vocab-grid");
+  var grammarList = document.getElementById("grammar-list");
+  var quizList = document.getElementById("quiz-list");
+  var speakPrompt = document.getElementById("speak-prompt");
+  var speakPromptJa = document.getElementById("speak-prompt-ja");
+  var footerNote = document.getElementById("footer-note");
+
+  function renderWeek() {
+    var data = weeks[currentWeek];
+    var prefix = "w" + currentWeek + "-";
+
+    // Phrases
+    phraseList.innerHTML = "";
+    data.phrases.forEach(function (p, i) {
+      var row = document.createElement("label");
+      row.className = "phrase";
+      var checked = recall(prefix + "phrase-" + i) === "1";
+      if (checked) row.classList.add("done");
+      row.innerHTML =
+        '<input type="checkbox" ' + (checked ? "checked" : "") + ' />' +
+        '<span class="phrase-text"><span class="phrase-en">' + (i + 1) + ". " + p[0] + '</span>' +
+        '<div class="phrase-ja">' + p[1] + "</div></span>";
+      var cb = row.querySelector("input");
+      cb.addEventListener("change", function () {
+        row.classList.toggle("done", cb.checked);
+        store(prefix + "phrase-" + i, cb.checked ? "1" : "0");
+        updatePhraseStat();
+      });
+      phraseList.appendChild(row);
+    });
+    updatePhraseStat();
+
+    // Vocab
+    vocabGrid.innerHTML = "";
+    data.vocab.forEach(function (v, i) {
+      var card = document.createElement("div");
+      card.className = "vocab-card";
+      var reviewed = recall(prefix + "vocab-" + i) === "1";
+      if (reviewed) card.classList.add("reviewed");
+      card.innerHTML =
+        '<div class="vocab-inner">' +
+          '<div class="vocab-face front">' + v[0] + '<span class="reviewed-dot"></span></div>' +
+          '<div class="vocab-face back">' + v[1] + "</div>" +
+        "</div>";
+      card.addEventListener("click", function () {
+        card.classList.toggle("flipped");
+        if (!card.classList.contains("reviewed")) {
+          card.classList.add("reviewed");
+          store(prefix + "vocab-" + i, "1");
+          updateVocabStat();
+        }
+      });
+      vocabGrid.appendChild(card);
+    });
+    updateVocabStat();
+
+    // Grammar
+    grammarList.innerHTML = "";
+    data.grammar.forEach(function (g) {
+      var card = document.createElement("div");
+      card.className = "grammar-card";
+      var exHtml = g.examples.map(function (e) { return '<div class="grammar-ex">' + e + "</div>"; }).join("");
+      card.innerHTML = "<h3>" + g.title + "</h3>" + exHtml;
+      grammarList.appendChild(card);
+    });
+
+    // Speaking
+    speakPrompt.textContent = data.speak.en;
+    speakPromptJa.textContent = data.speak.ja;
+    resetTimer();
+
+    // Quiz
+    quizList.innerHTML = "";
+    data.quiz.forEach(function (q, i) {
+      var item = document.createElement("div");
+      item.className = "quiz-item";
+      item.innerHTML =
+        '<div class="quiz-q"><span class="quiz-num">Q' + (i + 1) + "</span><span class=\"quiz-text\">" + q[0] + "</span></div>" +
+        '<button class="quiz-toggle">reveal answer</button>' +
+        '<div class="quiz-answer">' + q[1] + "</div>";
+      item.querySelector(".quiz-toggle").addEventListener("click", function () {
+        item.classList.add("shown");
+      });
+      quizList.appendChild(item);
+    });
+
+    // Footer
+    var nextWeek = currentWeek + 1;
+    footerNote.textContent = "Week " + currentWeek + " · " + data.date +
+      (weeks[nextWeek] ? " · Week " + nextWeek + " も練習できます" : " · 次の日曜に Week " + nextWeek + " のメニューを生成");
+
+    function updatePhraseStat() {
+      var n = 0;
+      data.phrases.forEach(function (p, i) { if (recall(prefix + "phrase-" + i) === "1") n++; });
+      document.getElementById("stat-phrase").textContent = n + "/" + data.phrases.length;
+    }
+    function updateVocabStat() {
+      var n = 0;
+      data.vocab.forEach(function (v, i) { if (recall(prefix + "vocab-" + i) === "1") n++; });
+      document.getElementById("stat-vocab").textContent = n + "/" + data.vocab.length;
+    }
+  }
+
+  // Timer
+  var timerEl = document.getElementById("timer");
+  var startBtn = document.getElementById("timer-start");
+  var resetBtn = document.getElementById("timer-reset");
+  var totalSeconds = 180;
+  var remaining = totalSeconds;
+  var timerHandle = null;
+
+  function renderTimer() {
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    timerEl.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    timerEl.classList.toggle("warn", remaining <= 30);
+  }
+  function resetTimer() {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    remaining = totalSeconds;
+    startBtn.textContent = "Start";
+    renderTimer();
+  }
+  function tick() {
+    remaining--;
+    renderTimer();
+    if (remaining <= 0) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      startBtn.textContent = "Start";
+    }
+  }
+  startBtn.addEventListener("click", function () {
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      startBtn.textContent = "Resume";
+    } else {
+      if (remaining <= 0) remaining = totalSeconds;
+      timerHandle = setInterval(tick, 1000);
+      startBtn.textContent = "Pause";
+    }
+  });
+  resetBtn.addEventListener("click", resetTimer);
+
+  // Review mix (cross-week random quiz from phrases + vocab)
+  var reviewList = document.getElementById("review-list");
+  var reviewShuffleBtn = document.getElementById("review-shuffle");
+  var reviewCountNote = document.getElementById("review-count-note");
+  var REVIEW_SIZE = 15;
+
+  function buildReviewPool() {
+    var pool = [];
+    weekNumbers.forEach(function (w) {
+      var d = weeks[w];
+      d.phrases.forEach(function (p) {
+        pool.push({ q: p[1] + "　を英語で？", a: p[0], week: w });
+      });
+      d.vocab.forEach(function (v) {
+        pool.push({ q: "“" + v[0] + "” の意味は？", a: v[1], week: w });
+      });
+    });
+    return pool;
+  }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function renderReview() {
+    var pool = shuffle(buildReviewPool());
+    var picked = pool.slice(0, Math.min(REVIEW_SIZE, pool.length));
+    reviewList.innerHTML = "";
+    picked.forEach(function (item, i) {
+      var el = document.createElement("div");
+      el.className = "quiz-item";
+      el.innerHTML =
+        '<div class="quiz-q"><span class="quiz-num">Q' + (i + 1) + '</span>' +
+        '<span class="quiz-tag">Week ' + item.week + '</span>' +
+        '<span class="quiz-text">' + item.q + '</span></div>' +
+        '<button class="quiz-toggle">reveal answer</button>' +
+        '<div class="quiz-answer">' + item.a + '</div>';
+      el.querySelector(".quiz-toggle").addEventListener("click", function () {
+        el.classList.add("shown");
+      });
+      reviewList.appendChild(el);
+    });
+    reviewCountNote.textContent = "全" + pool.length + "問中からランダム" + picked.length + "問";
+  }
+  reviewShuffleBtn.addEventListener("click", renderReview);
+  renderReview();
+
+  renderWeek();
+})();
+</script>
